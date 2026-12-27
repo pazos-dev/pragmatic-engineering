@@ -1,0 +1,8 @@
+# Behavioral testing
+Retain the original Pragmatic Engineering testing philosophy: TDD for complex logic and bug fixes; Spanish test descriptions; no mocks or spies by default; prefer real implementations and deterministic functional fakes at external seams. Test observable behavior, invariants, failure paths and meaningful boundaries, not private implementation details. No arbitrary coverage threshold. Never delete failing tests, weaken assertions or use unsafe typing to bypass a check.
+
+- Unit: pure rules, calculations, guards, helpers, transformations and valid/invalid/boundary cases.
+- Component: render semantics, interaction, keyboard/focus, accessible names, variants, loading/disabled and errors. Test behavior over class names or implementation internals.
+- Integration: forms, state, API adapters, queries/mutations, permissions, tenant changes and persistence/hydration. Use real adapters or functional fake servers where isolation is needed; test contracts when multiple adapters implement a public contract.
+- E2E: critical user journeys, failure/recovery, authorization boundary and representative responsive scenarios. Verify server-side authorization with an appropriate integration test when the backend is in scope.
+Recommended tools in React profile: Vitest, Testing Library and Playwright. For Astro or another stack choose compatible equivalents. Keep unit tests near modules when practical, integration/E2E in tests. Run affected tests and relevant typecheck/lint/build; report actual scope and skipped checks. Inspect UI for layout/accessibility; check generated HTML and SEO where applicable.
